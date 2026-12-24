@@ -84,6 +84,7 @@ Tools are one of the safer things to build, but only when they work.
 **Rules for each tool**
 
 - Test it with real inputs, including one with a known answer, and show that example on the page.
+- Handle the whole request. If people search with several conditions, such as size, format and limit, the tool should accept them all. Covering only part of a request is rated lower. [R 12.7.6, 13.5]
 - State what it can't do. A failed input gets a clear message, never a wrong answer.
 - Recheck every tool on a schedule, and after any dependency change. A broken tool is worse than no tool.
 - Write a supporting article only when it answers a different question and passes the survival check by itself. Never create one per tool by default.
@@ -91,9 +92,15 @@ Tools are one of the safer things to build, but only when they work.
 ## Articles and comparisons
 
 - Lead with first-hand evidence: what was tested, on what, and what happened. Summaries of other pages are the pattern raters mark lowest, even with credit given. [R 4.6.6]
+- Put the answer first and keep the layout clean. Pages that buried the useful part under background text or ads were common among the November 2026 losers. [D: Haynes]
+- Write plain, accurate titles. Exaggerated or misleading ones are grounds for a low rating. [R 5.2]
+- Stay on subjects the site knows. Covering many topics to see what ranks, or entering a niche only for its traffic, is on Google's warning list. [G]
+- Health, money, legal and safety pages need a real practitioner. Those sites tended to win over general information sites in November 2026. [D: Haynes]
 - Skip definition pages and glossaries unless the site is the authority on the term. [D: Ray]
 - **Comparisons:** publish a handful you can support from real use. Never publish both "A vs B" and "B vs A", and never rank your own product first in a "best" list without a disclosed method. Hundreds built from one formula is a pattern that fell in November 2026. [D]
 - **Dates:** change a visible date only when the content changed. Fake freshness is a warning sign in Google's guidance and grounds for a low rating. So is moving "2026" to "2027" in a title when nothing else changed. [G, R 9.4]
+- **Fresh for its own sake:** adding or deleting pages to make the site look active doesn't help. [G]
+- **Collected content:** pages built from feeds, embeds or other people's posts need real added value, and so do affiliate pages. Copying the seller's description is thin affiliation. [G]
 - **Reviews:** Google has a system that rewards original research by people who know the subject. Say what you tested and how. [G: [reviews system](https://developers.google.com/search/docs/ranking/reviews-system)]
 - **Pictures and video:** add your own where they help, such as a screenshot of the real result. One in five AI Mode searches uses voice, images or documents. [G: [AI search post](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)]
 - **Authors:** use real people. Invented names, AI headshots and made-up credentials are treated as deception. [G]
@@ -108,6 +115,8 @@ Google gives no safe number of pages. It judges purpose and value, so pace by ev
 - Publish a small batch, confirm it gets crawled and indexed, then add more. This is also Glenn Gabe's advice after studying [sites that were removed from the index](https://www.gsqi.com/marketing-blog/google-algorithmically-deindexed/). [D]
 - **Pause rule:** if fewer than half of the last batch is indexed after four weeks, stop adding pages. Improve and link the ones you have. [H]
 - Tell the two states apart. "Discovered, not indexed" on a small site usually means low crawl demand, so earn links and link internally. "Crawled, not indexed" means Google looked and passed, so review quality. Either one rising across the site is an early warning. [D]
+- Weak pages can affect more than themselves. Google ranks page by page, but uses site-wide signals too. [G: [ranking systems](https://developers.google.com/search/docs/ranking/ranking-systems-guide)]
+- Don't try to rescue thin pages by adding AI text to them. One parts catalogue did that on about 200,000 pages after a drop, and saw no recovery. [D: Gabe, one site]
 - Many pages for one search won't win more space. Google usually shows at most two results per site, and filters near-duplicates. [G: [ranking systems](https://developers.google.com/search/docs/ranking/ranking-systems-guide)]
 - Keep weak but useful pages out of search with `noindex`. Google asks for scaled content to be excluded from Search.
 - Don't use a subdomain or subfolder as a shield for risky pages. Google assumes new pages match the rest of the domain, and moving a violation to a new section can widen the action. [G]
@@ -121,6 +130,9 @@ These can sink a site whose content is fine:
 - **Never hide a gate from Googlebot.** Showing visitors something the crawler is excluded from is how cloaking starts. If it isn't fit for Google to see, don't show it to searchers.
 - **Never touch the back button.** This has been enforced since June 2026, and applies even when an ad script causes it. Test Back with ads enabled. [G: [policy post](https://developers.google.com/search/blog/2026/04/back-button-hijacking)]
 - **Never host copied material.** A large number of valid copyright removals can demote the rest of the site, not just the pages removed. [G: [ranking systems](https://developers.google.com/search/docs/ranking/ranking-systems-guide)]
+- **Never buy an expired domain for its history** and fill it with unrelated pages. [G]
+- **Assume someone will report it.** Since April 2026, Google may use spam reports from the public to take manual action. [G]
+- **Skip the trick everyone is sharing.** Popular tactics are the easiest for Google to target next. [D: Ray's opinion]
 - **Take part honestly.** Joining discussions about your product is fine. Paying people to praise it without saying so is not. [G]
 - **Paid links** need `rel="sponsored"` or `nofollow`. The spam policies also cover attempts to manipulate Google's AI answers, so skip paid or staged mentions. [G]
 
@@ -157,7 +169,17 @@ If the agent can schedule tasks, offer the owner a weekly run that:
 5. Leave pages that still perform alone. Google advises against changing them. [G]
 6. For each page that fell: improve it, merge it, or `noindex` it. Deleting is Google's last resort, for content that can't be saved. [G]
 7. Return 404 or 410 for removed pages, or redirect to a true equivalent. Never redirect them all to the home page.
-8. Expect months. Avoid quick fixes, new domains and deleting pages days before an update.
+8. Don't make big changes while an update is still rolling out, or you won't know what caused what. Fixing a broken page is fine. [H]
+9. Expect months. Avoid quick fixes, new domains and deleting pages days before an update.
+
+## Worth trying, not proven
+
+These came from SEO videos, and the original studies couldn't be found to check. Treat them as ideas to test, never as reasons to build many pages. **[H]**
+
+- **Content that earns links by itself:** something you measure over time, a well-kept reference table, or a ranked test with real results. Each needs your own data or careful upkeep.
+- **Pages that still get clicks from AI answers:** things to use, download, look at or check against the reader's own situation. Pages that a short answer can replace get fewer.
+- **Open FAQs:** answers shown in full may do better than answers hidden behind a click.
+- **A "Favorite" button:** the button itself is official, and people who add the site see it more often in Google. How much it helps a small site is unknown. [G: [AI search post](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)]
 
 ## Claims to ignore
 
