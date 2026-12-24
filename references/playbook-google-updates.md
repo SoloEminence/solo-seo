@@ -124,6 +124,30 @@ These can sink a site whose content is fine:
 - **Take part honestly.** Joining discussions about your product is fine. Paying people to praise it without saying so is not. [G]
 - **Paid links** need `rel="sponsored"` or `nofollow`. The spam policies also cover attempts to manipulate Google's AI answers, so skip paid or staged mentions. [G]
 
+## Audit a live site
+
+Run this on any existing site before adding pages, after a Google update, or when the owner asks if the site is safe. Check in this order, because the first two can outweigh good content.
+
+1. **Visit as a searcher.** In a real browser, open the main page types on phone and desktop with `https://www.google.com/` as the referrer, then again with none. Block ad domains so the test creates no ad impressions. The two visits must match: no gate, timer, redirect or extra ads for search visitors. Press Back once with ads allowed.
+2. **Compare with what crawlers get.** Search the code for `Googlebot`, `webdriver` and `document.referrer`. Any rule that hides a visible element from crawlers, or shows one only to search visitors, needs a fix or a very good reason.
+3. **Find the real search traffic.** In Search Console, leave out brand queries, then look for sudden jumps. High click rates on a few exact phrases often mean people were told to search them. Hidden queries are unknown, so don't count them either way.
+4. **Check indexing by page type.** Count indexed, "crawled, not indexed" and "discovered, not indexed" for current pages only. Leave out old and removed URLs. Apply the pause rule above.
+5. **Measure overlap.** Run `check-site` on the build. Ignore listing pages, then merge or rewrite the closest pairs.
+6. **Read real pages.** Read at least two of each type against the survival check. Overlap scores can't show whether a page is useful.
+7. **Use the tools.** Try each one with a known answer, or a sample if there are many.
+
+Write the results in the site's own repo, most urgent first, with the evidence and the fix for each. Say what was measured, what was only sampled and what is your reading of a policy. Keep traffic numbers and site details out of public repos. Ask the owner before changing how the site earns money or handles visitors.
+
+## Weekly watch
+
+If the agent can schedule tasks, offer the owner a weekly run that:
+
+- Runs `google-updates.mjs` and reads Google's page behind each READ item.
+- Checks whether any of it affects the owner's live site, without changing the site.
+- Updates this playbook only when a Google rule changed.
+- Compares Search Console a week after a ranking update ends, without brand queries.
+- Reports in one line first: nothing to do, or the one action needed.
+
 ## When traffic drops
 
 1. Check Manual actions in Search Console. If one is listed, fix that first and request a review.

@@ -13,6 +13,8 @@ Before changing anything, read the code and run the site. Find out and record in
 - How pages are structured for titles, schema, sitemap, navigation and footer.
 - Git branch habits, and whether pushing a branch deploys to production.
 
+For an SEO request, or before adding more than a few pages, also run Audit a live site in `playbook-google-updates.md`.
+
 If there's no `SITE.md`, create one from the template and fill in only the sections that apply. Check the docs for the versions this project uses, which may be older than the latest.
 
 If the site builds to static files, build it and save an SEO baseline before changing anything: `node <skill-dir>/scripts/check-site.mjs <build-folder> --save-baseline .seo-baseline.json`.

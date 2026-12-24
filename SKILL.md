@@ -53,7 +53,7 @@ This skill merges the best SEO, design, content and testing skills into its own 
 | UI, UX, forms, accessibility, front-end speed | `references/playbook-design.md` |
 | Copy, articles, conversion, AI writing tells | `references/playbook-content.md` |
 | Building a free tool, start to finish | `references/playbook-tools.md` |
-| Surviving Google spam and core updates, how fast to publish, traffic drops | `references/playbook-google-updates.md` |
+| Surviving Google spam and core updates, auditing a live site, how fast to publish, weekly watch, traffic drops | `references/playbook-google-updates.md` |
 
 Reach for another skill only for a specialist need outside these playbooks, such as local SEO, ecommerce, a database design or a video. If you do, these rules still take priority.
 
