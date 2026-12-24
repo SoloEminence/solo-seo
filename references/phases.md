@@ -99,6 +99,7 @@ node <skill-dir>/scripts/check-site.mjs dist
 4. **Speed:** run Lighthouse on home and the heaviest page, mobile preset. Targets: 90+ in all categories, LCP under 2.5s, CLS under 0.1, INP under 200ms.
 5. **Security:** `npm audit --omit=dev` shows no high or critical issues. No secrets in the repo or built output. User input is validated and escaped. Security headers (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`) are set in `vercel.ts` or `vercel.json`.
 6. **Slop:** complete the final slop pass in `anti-slop.md`.
+7. **Google updates:** every indexable page passes the survival check in `playbook-google-updates.md`.
 
 Add a GitHub Actions workflow that runs `astro check`, the build, `check-site` and `npm audit` on every push, so later changes can't quietly break these checks. Copy `<skill-dir>/scripts/check-site.mjs` into the project's `scripts/` folder so the workflow can run it. Vercel's GitHub app can handle deployment.
 

@@ -19,3 +19,5 @@ The playbooks are original summaries that combine ideas from these open-source p
 | [skills](https://github.com/vercel-labs/skills) | Vercel Labs | MIT | Installation tooling |
 
 Research used [awesome-seo-geo-skills](https://github.com/UnderleveledBuilder/awesome-seo-geo-skills) to find sources. Search guidance was checked against Google Search Central on 2026-10-31, so some advice intentionally differs from these sources.
+
+The Google updates playbook (2026-12-25) is based on Google's spam policies, documentation and December 2026 rater guidelines, with analysis by Glenn Gabe, Marie Haynes, Lily Ray, Dan Taylor and Sistrix. Episodes of The Edward Show were used to find leads, not as evidence.

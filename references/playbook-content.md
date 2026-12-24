@@ -47,6 +47,8 @@ Use the sections that fit, in this order:
 5. Link to primary sources and related pages.
 6. End when the question is answered, with a relevant next step.
 
+Change the visible date only when the content changed.
+
 Let the question set the length. Use a real author and only claims that person could stand behind.
 
 ## Who, how and why

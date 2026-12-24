@@ -1,6 +1,6 @@
 # SEO, AEO and GEO playbook
 
-Complete instructions for search work, so no other SEO skill is needed. Search rules change, so confirm anything time-sensitive in Google Search Central before relying on it. Facts here were last checked on 2026-10-31.
+Complete instructions for search work, so no other SEO skill is needed. Search rules change, so confirm anything time-sensitive in Google Search Central before relying on it. Facts here were last checked on 2026-10-31, and the page-scale and comparison rules on 2026-12-25. For spam and core updates, read `playbook-google-updates.md`.
 
 Scores are heuristics. Nobody outside Google has its ranking data, so never promise rankings, citations or traffic. When community advice conflicts with Google's own docs, follow Google.
 
@@ -106,6 +106,8 @@ Use this for "X vs Y", "X alternatives" and "best X" pages.
 
 - Verify every feature and price from public sources, and link to them.
 - Date prices with "as of", and write "not publicly available" for anything missing.
+- Compare only things someone has used, or say plainly that the page compares published facts.
+- Publish one URL per pair, never both "A vs B" and "B vs A". Keep to the few comparisons readers need, because large sets built from one formula lost visibility in November 2026.
 - Disclose which product is yours, state how you compared, and show where rivals win.
 - Lead with a short verdict by use case, then a feature table.
 - Show hidden costs, and keep CTAs out of competitor sections.
@@ -123,12 +125,13 @@ Google says that optimizing for generative AI search "is optimizing for the sear
 - Include a specific fact, date or named source in key answers.
 - Follow the short answer with detail, examples and edge cases.
 - Use real HTML lists, steps and tables for steps and comparisons.
-- Open tool and concept pages with a plain "X is..." definition.
+- Open concept pages with a plain "X is..." definition. Open tool pages with what the tool does.
 
 ## GEO: being cited by AI search
 
 No signal here is guaranteed. These are the habits with the best evidence:
 
+- In Search Console, check the site is included in Search generative AI features. Google requires this for AI Overviews and AI Mode.
 - Rank in normal search first. AI Overviews mainly draw on pages that already rank well, while AI Mode cites a broader set of pages.
 - Publish things worth citing: original data, tests, clear definitions and unique tools.
 - Put your most useful answer high on the page.
@@ -196,11 +199,11 @@ Links are earned after launch, so plan for them without inventing any:
 Use this for tool variants, directories, comparisons, locations and glossaries.
 
 - **Standalone test:** would this page be worth publishing if no similar page existed?
-- **Unique content:** aim for 40% or more unique to each page. Stop and fix anything under 30%.
-- **Thin page rule:** review pages under 300 words, and merge or `noindex` them if they lack value.
+- **Unique content:** aim for 40% or more unique to each page, and review anything under 30%. `check-site` measures this. Listing pages score low by nature. These are this skill's rules of thumb, not Google numbers, and a high score doesn't prove a page is useful.
+- **Thin page rule:** review pages under 300 words, and merge or `noindex` them if they lack value. A short page that finishes the job is fine.
 - **Data:** each record needs enough real attributes to fill the page. Hide sections with missing data.
 - **Stronger data wins:** your own data beats user data, which beats licensed data, which beats public data.
-- **Rollout:** publish 50 to 100 pages, review a 5 to 10% sample, watch indexing for 2 to 4 weeks, then expand. Get the owner's approval before publishing more than 500.
+- **Rollout:** a new or little-linked site starts with 10 to 20 pages, an established one with 50 to 100. Read a sample, then expand only once most of the batch is indexed, using the pause rule in `playbook-google-updates.md`. Get the owner's approval before publishing more than 100 at once. These sizes are rules of thumb.
 - **Risky patterns:** swapped city names, "[competitor] alternative" without real comparisons, and unreviewed AI pages. Google treats these as scaled content abuse.
 
 ## Astro setup
@@ -228,11 +231,11 @@ node <skill-dir>/scripts/check-site.mjs dist --compare .seo-baseline.json
 
 Save the baseline from the build before making changes, then compare afterwards. Removed pages, new `noindex` tags, changed canonicals and lost schema are errors. Title, description and `h1` changes are warnings to confirm.
 
-If traffic drops, first compare the dates with Google's confirmed updates on its Search Status Dashboard. A date overlap is a clue, not proof.
+If traffic drops, follow When traffic drops in `playbook-google-updates.md`. A date that overlaps a Google update is a clue, not proof.
 
 ## After launch
 
-- In Search Console, check indexed pages, queries and Core Web Vitals.
+- In Search Console, check indexed pages, queries and Core Web Vitals. Judge growth on queries without the brand name.
 - Use IndexNow for Bing and others. It has no effect on Google.
 - Update pages that sit in positions 5 to 15, because they're the quickest wins.
 - Fix cannibalization by merging or redirecting pages competing for one query.

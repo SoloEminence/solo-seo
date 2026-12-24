@@ -30,7 +30,7 @@ Follow `playbook-tools.md`, which covers everything from research to testing for
 - Each page needs enough unique value to stand alone: its own data, comparisons, or written notes. Swapping a keyword into the same text doesn't count.
 - Set a minimum data rule, and `noindex` or skip pages that fall below it.
 - Include filters, category hubs and breadcrumbs, so every page has internal links.
-- Launch in batches: start with the best 50 to 100 pages, check indexing, then expand.
+- Launch in batches, following Pages at scale in `playbook-seo.md`.
 - Schema: `ItemList` on hubs, `BreadcrumbList` everywhere, and the matching item type on detail pages.
 
 ## Comparison and alternatives pages
@@ -42,4 +42,5 @@ Follow Comparison pages in `playbook-seo.md`.
 Add this only when the owner asks, usually after the site is built.
 
 - **Display ads:** reserve fixed space for each slot to prevent layout shift, load the ad script after the main content, and keep ads away from tool controls. Add an `ads.txt` and rerun the speed check.
+- **Never gate search visitors:** no unlock timers, ad steps or "search for us on Google" tasks. See Traffic and monetization traps in `playbook-google-updates.md`.
 - **Affiliate links:** add a clear disclosure near the links, use `rel="sponsored"`, and recommend only what the page can honestly support.

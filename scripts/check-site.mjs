@@ -79,6 +79,7 @@ const descriptions = new Map();
 const addTo = (map, key, page) => map.set(key, [...(map.get(key) ?? []), page]);
 const snapshot = {};
 const metaPairs = [];
+const pageTexts = [];
 
 function schemaTypes(json) {
   const found = [];
@@ -178,6 +179,14 @@ for (const file of pages) {
   const emoji = text.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu);
   if (emoji) warn(page, `emoji in page text, use SVG icons: ${[...new Set(emoji)].slice(0, 5).join(' ')}`);
 
+  if (indexable) {
+    const main = visible.match(/<main\b[\s\S]*<\/main>/i)?.[0] ?? visible;
+    const words = main.replace(/<(nav|header|footer|svg)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>|&[a-z#0-9]+;/gi, ' ').toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? [];
+    const phrases = new Set();
+    for (let i = 0; i + 5 <= words.length; i++) phrases.add(words.slice(i, i + 5).join(' '));
+    if (phrases.size) pageTexts.push({ page, phrases });
+  }
+
   const slop = text.match(slopPhrases) ?? [];
   if (slop.length) warn(page, `Possible AI phrasing: ${[...new Set(slop.map((s) => s.toLowerCase()))].join(', ')}`);
 }
@@ -186,6 +195,23 @@ for (const [label, map] of [['title', titles], ['description', descriptions]]) {
   for (const [value, where] of map) {
     if (where.length > 1) error(where.join(', '), `duplicate ${label}: "${value.slice(0, 60)}"`);
   }
+}
+
+// Share of each page's five-word phrases found on no other page. A rule of thumb, not a Google number.
+const phrasePages = new Map();
+for (const { page, phrases } of pageTexts) for (const phrase of phrases) addTo(phrasePages, phrase, page);
+for (const { page, phrases } of pageTexts) {
+  const shared = new Map();
+  let unique = 0;
+  for (const phrase of phrases) {
+    const where = phrasePages.get(phrase);
+    if (where.length === 1) unique++;
+    else for (const other of where) if (other !== page) shared.set(other, (shared.get(other) ?? 0) + 1);
+  }
+  const percent = Math.round((100 * unique) / phrases.size);
+  if (percent >= 40) continue;
+  const [closest, count] = [...shared].sort((a, b) => b[1] - a[1])[0];
+  warn(page, `only ${percent}% of the text is unique, closest is ${closest} (${Math.round((100 * count) / phrases.size)}% shared). Expected on listing pages, otherwise merge or rewrite`);
 }
 
 // Design habits that are easy to detect in the built CSS.

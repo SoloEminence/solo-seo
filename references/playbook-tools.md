@@ -28,7 +28,8 @@ Record in `SITE.md`:
 - Inputs, outputs, limits and edge cases.
 - What top competitors do badly: ads, sign-ups, speed, mobile, limits.
 - The one thing this tool will do better.
-- Keyword variants that need their own page, and those that belong on this one.
+- Keyword variants. They belong on this one page unless the job itself is different.
+- The survival check answers from `playbook-google-updates.md`.
 
 ## 3. Page layout
 
@@ -37,8 +38,8 @@ Record in `SITE.md`:
 3. **Result:** appears on the same screen with copy or download.
 4. **How to use it:** three or four real steps.
 5. **Examples:** real input and output.
-6. **Explanation:** a direct "X is..." answer, then why and when to use it.
-7. **FAQ:** real questions with short, standalone answers.
+6. **Explanation:** what this tool does with the input, its limits and how it was tested. Define the term only if visitors wouldn't know it.
+7. **FAQ:** only questions people really ask. Leave it out if there are none.
 8. **Related tools:** three to five links with descriptive anchors.
 
 ## 4. Build it
@@ -97,6 +98,7 @@ Use the tool as a visitor would, in a real browser at 375px and 1280px:
 - [ ] The bad data in section 10 of `playbook-design.md` works or fails clearly, including empty, huge, emoji and pasted input
 - [ ] Wrong file types and oversized files show a helpful message
 - [ ] Copy and download buttons work, and downloaded files open
+- [ ] Arriving from a search result shows the tool straight away, with no gate, timer or ad wall, and Back returns to the results
 - [ ] Keyboard-only use works, with visible focus
 - [ ] No console errors, no horizontal scroll, no layout shift
 - [ ] Works with slow CPU and network throttling
@@ -108,8 +110,9 @@ Use the tool as a visitor would, in a real browser at 375px and 1280px:
 Once the tool works:
 
 - Add variant pages only where the intent and output are truly different. Near-duplicate pages for every query variation won't help.
-- Support the tool with useful articles for "how to" and "what is" searches, linked back to it.
+- Add a supporting article only when it answers a different question with something you tested. Don't write one per tool by default.
+- Pause new tools when fewer than half of the last batch is indexed after four weeks.
 - Track completed uses and shares, not just visits.
-- Keep it working: check any API or scraper on a schedule.
+- Keep it working: test every tool on a schedule, and any API or scraper more often. Raters give a broken tool the lowest rating for the search.
 - Check Search Console for queries the page could answer better.
 - Add monetization only when the owner asks, and keep ads away from the tool controls.
